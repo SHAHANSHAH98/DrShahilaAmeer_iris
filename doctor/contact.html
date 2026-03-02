@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="contact.css">
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+     <div id="navbar-placeholder"></div>
+    <section class="contact-hero">
+    <div class="contact-container">
+        <div class="hero-flex">
+            
+            <div class="hero-content">
+                <span class="top-label">Get in Touch</span>
+                <h1 class="hero-title">We’re Here to Support Your <span class="highlight">Health Journey</span></h1>
+                <div class="title-divider"></div>
+                <p class="hero-desc">
+                    Have questions about pregnancy care, gynecological concerns, or consultations? 
+                    Reach out to Dr. Shahila Ameer’s clinic for compassionate and expert guidance.
+                </p>
+
+                <div class="hero-btns">
+                    <a href="#booking" class="btn-primary">Book Appointment</a>
+                    <a href="tel:+123456789" class="btn-secondary">Call Now</a>
+                </div>
+
+                <div class="quick-contact-row">
+                    <div class="info-item">
+                        <span class="icon">📞</span>
+                        <div class="info-text">
+                            <strong>Phone</strong>
+                            <span>+123 456 7890</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📍</span>
+                        <div class="info-text">
+                            <strong>Location</strong>
+                            <span>Medical Plaza, Suite 402</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">🕒</span>
+                        <div class="info-text">
+                            <strong>Hours</strong>
+                            <span>Mon-Sat: 9AM - 6PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="image-wrapper">
+                    <img src="images/home/main.webp" alt="Dr. Shahila Ameer Clinic" class="main-hero-img">
+                    <div class="accent-blob"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- contact form section -->
+ <section class="appointment-form-section">
+    <div class="form-container">
+        
+        <div class="form-header">
+            <span class="top-label">Contact Us</span>
+            <h2>Schedule Your Consultation</h2>
+            <div class="form-divider"></div>
+            <p>Fill out the form below and our clinic team will contact you shortly to confirm your appointment.</p>
+        </div>
+
+        <form id="clinicContactForm" class="contact-form" novalidate>
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <span class="error-msg">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailAddress">Email Address *</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="emailAddress" name="emailAddress" placeholder="example@mail.com" required>
+                    </div>
+                    <span class="error-msg">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number *</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📞</span>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                    <span class="error-msg">Please enter your phone number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Consultation Subject *</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📋</span>
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="pregnancy">Pregnancy Consultation</option>
+                            <option value="pcos">PCOS Treatment</option>
+                            <option value="gynecology">General Gynecology</option>
+                            <option value="high-risk">High-Risk Pregnancy</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <span class="error-msg">Please select a subject</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="appDate">Preferred Appointment Date *</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📅</span>
+                        <input type="date" id="appDate" name="appDate" required>
+                    </div>
+                    <span class="error-msg">Please select a date</span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help you..."></textarea>
+                </div>
+
+                <div class="form-group full-width checkbox-group">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">I agree to the <a href="#">Privacy Policy</a> and consent to being contacted by the clinic.</label>
+                    <span class="error-msg">You must agree to continue</span>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Book Appointment</span>
+                    <div class="loader" id="btnLoader"></div>
+                </button>
+                <div id="successMsg" class="success-alert">✅ Your request has been sent! We'll call you soon.</div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- information section -->
+ <section class="clinic-info-section">
+    <div class="container">
+        
+        <div class="section-header">
+            <span class="small-label">Clinic Information</span>
+            <h2>Visit Our Clinic</h2>
+            <div class="underline"></div>
+            <p>We are committed to providing compassionate and professional women’s healthcare services.</p>
+        </div>
+
+        <div class="info-grid">
+            
+            <div class="info-card">
+                <div class="icon-box">📍</div>
+                <h3>Our Location</h3>
+                <p><strong>Dr. Shahila Ameer Clinic</strong><br>
+                Medical Excellence Center, Suite 402<br>
+                Health District, City Avenue</p>
+                <a href="#" class="card-link">View on Map</a>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box">📞</div>
+                <h3>Contact Details</h3>
+                <p>Phone: <a href="tel:+1234567890" class="text-link">+123 456 7890</a></p>
+                <p>Email: <a href="mailto:info@drshahila.com" class="text-link">info@drshahila.com</a></p>
+                <p class="meta">Available for inquiries 24/7</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon-box">🕒</div>
+                <h3>Working Hours</h3>
+                <ul class="hours-list">
+                    <li><span>Mon - Fri:</span> <span>9:00 AM - 6:00 PM</span></li>
+                    <li><span>Saturday:</span> <span>10:00 AM - 2:00 PM</span></li>
+                    <li><span>Sunday:</span> <span class="closed">Closed</span></li>
+                </ul>
+            </div>
+
+            <div class="info-card emergency">
+                <div class="icon-box">✚</div>
+                <h3>Emergency Support</h3>
+                <p class="phone-large">+123 999 888</p>
+                <p class="support-msg">In case of acute obstetric or gynecological emergencies, please contact our 24h line.</p>
+            </div>
+        </div>
+
+        <div class="info-actions">
+            <a href="#" class="btn-primary">Book Appointment</a>
+            <a href="#" class="btn-secondary">Get Directions</a>
+        </div>
+    </div>
+</section>
+<!-- map section -->
+ <section class="map-section">
+    <div class="map-container">
+        
+        <div class="map-header">
+            <span class="small-label">Our Location</span>
+            <h2>Find Us on the Map</h2>
+            <div class="map-underline"></div>
+            <p>Visit our clinic for compassionate and expert women’s healthcare services.</p>
+        </div>
+
+        <div class="map-wrapper">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.17851002432!2d55.2741!3d25.2048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDEyJzE3LjMiTiA1NcKwMTYnMjYuOCJF!5e0!3m2!1sen!2sae!4v1625000000000!5m2!1sen!2sae" 
+                class="google-map" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+
+            <div class="map-overlay">
+                <div class="overlay-badge">Main Clinic</div>
+                <h3>Dr. Shahila Ameer</h3>
+                <p>Medical Excellence Center, Suite 402<br>Health District, City Avenue</p>
+                <div class="overlay-meta">
+                    <span>📞 +123 456 7890</span>
+                </div>
+                <a href="https://maps.google.com" target="_blank" class="btn-overlay">Get Directions</a>
+            </div>
+        </div>
+
+        <div class="map-actions">
+            <a href="https://maps.google.com" target="_blank" class="btn-primary">Get Directions</a>
+            <a href="tel:+1234567890" class="btn-secondary">Call Clinic</a>
+        </div>
+    </div>
+</section>
+<div id="cta-container"></div>
+
+
+<div id="footer-placeholder"></div>
+<script>
+    fetch('cta.html')
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById('cta-container').innerHTML = data;
+  })
+  .catch(error => console.error('Error loading CTA:', error));
+
+    fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+</body>
+</html>

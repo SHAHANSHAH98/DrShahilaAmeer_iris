@@ -1,0 +1,532 @@
+:root {
+    --primary-color: #1080a2;
+    --sidebar-bg: #0d1b2a;
+    --sidebar-hover: #1b263b;
+    --sidebar-active: #1080a2;
+    --sidebar-text: #e0e1dd;
+    --content-bg: #f8f9fa;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+html,
+body {
+    height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* Prevent body scroll - Scroll should only happen in sub-containers */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--content-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Master Layout Container - Root of 100vh layout */
+.dashboard-wrapper {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Professional Sidebar Layout */
+/* --- MASTER SIDEBAR ARCHITECTURE --- */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #0b132b;
+    /* Slightly darker, deeper blue for premium feel */
+    color: #a2aebb;
+    z-index: 1100;
+    flex-shrink: 0;
+
+    /* Layout Logic */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    /* Independent Scroll Zone */
+    overflow-x: hidden;
+    position: relative;
+
+    /* Aesthetics */
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+
+    /* Firefox Scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) transparent;
+}
+
+/* --- PREMIUM SCROLLBAR STYLING --- */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    border: 2px solid transparent;
+    /* Acts as padding */
+    background-clip: content-box;
+    transition: background 0.3s ease;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background: rgba(16, 128, 162, 0.4);
+    background-clip: content-box;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+    background-clip: content-box;
+}
+
+.sidebar-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0 40px 0;
+    /* Extra bottom padding for breathing room */
+}
+
+.sidebar-header {
+    padding: 30px;
+    background: #0b132b;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-header .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--primary-color), #3a0ca3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(16, 128, 162, 0.3);
+}
+
+.sidebar-header h4 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.menu-label {
+    padding: 15px 30px 10px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #4cc9f0;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+.sidebar a {
+    color: #a2aebb;
+    text-decoration: none;
+    padding: 12px 25px;
+    margin: 4px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    border: none;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.sidebar a.active {
+    background: rgba(16, 128, 162, 0.1);
+    color: #4cc9f0;
+    font-weight: 700;
+}
+
+.sidebar a.active::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 20%;
+    height: 60%;
+    width: 4px;
+    background: #4cc9f0;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+}
+
+.sidebar a i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.sidebar a:hover i {
+    transform: scale(1.1);
+    color: #4cc9f0;
+}
+
+.text-danger-link {
+    color: #feb2b2 !important;
+}
+
+.text-danger-link:hover {
+    background: #c53030 !important;
+    color: #fff !important;
+}
+
+/* Main Content Styling */
+.main-wrapper {
+    flex: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    /* CRITICAL: Allows flex child to shrink below its content size */
+    background-color: var(--content-bg);
+    position: relative;
+}
+
+.top-navbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    /* Modern blur effect */
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+.search-bar span {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid #e2e8f0;
+}
+
+.user-profile .text-end div {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.user-profile .text-end small {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    color: #48bb78 !important;
+    /* Online green */
+    font-weight: 700;
+}
+
+.user-profile .text-end small::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #48bb78;
+    border-radius: 50%;
+}
+
+
+.page-content {
+    flex: 1;
+    padding: 35px 40px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* SAFETY: Prevent accidental horizontal bleed from rows/tables */
+    position: relative;
+    width: 100%;
+}
+
+/* Fix for Bootstrap Row negative margins causing overflow */
+.page-content .row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.page-content .row>* {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Appointment-Specific Scroller */
+.appointments-container {
+    height: calc(100vh - 180px);
+    /* Adjusted for tabs/header */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+/* Fix for long headers */
+.page-content h2,
+.page-content h3,
+.page-content h4,
+.page-content h5 {
+    word-break: break-word;
+    max-width: 100%;
+}
+
+/* UI Components */
+.stat-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    border: none;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.stat-info h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    color: #2d3748;
+}
+
+.stat-info p {
+    color: #718096;
+    margin: 0;
+    font-weight: 500;
+}
+
+.table-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    /* Removed overflow: hidden to prevent dropdown clipping */
+}
+
+/* Internal Scroll Area */
+.table-responsive {
+    max-height: calc(100vh - 300px);
+    /* Smart height calculation */
+    overflow-y: auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    position: relative;
+}
+
+.table {
+    margin-bottom: 0;
+    width: 100%;
+    border-collapse: separate;
+    /* Required for sticky header corners */
+    border-spacing: 0;
+}
+
+.table thead th {
+    background: #f7fafc;
+    border-bottom: 2px solid #edf2f7;
+    padding: 15px 20px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4a5568;
+    position: sticky;
+    /* FIXED HEADER */
+    top: 0;
+    z-index: 20;
+}
+
+/* Fix for rounded corners with sticky header */
+.table-card {
+    border: 1px solid #edf2f7;
+    overflow: visible;
+    /* CRITICAL FOR DROPDOWNS */
+}
+
+.table tr:first-child td:first-child {
+    border-top-left-radius: 15px;
+}
+
+.table tr:first-child td:last-child {
+    border-top-right-radius: 15px;
+}
+
+
+.table td {
+    padding: 15px 20px;
+    vertical-align: middle;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.dropdown-menu {
+    z-index: 2000 !important;
+    /* Ensure it stays above everything */
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+
+.btn-view {
+    background: rgba(16, 128, 162, 0.1);
+    color: var(--primary-color);
+}
+
+.btn-delete {
+    background: rgba(229, 62, 62, 0.1);
+    color: #e53e3e;
+}
+
+/* Responsive Layout Adjustments */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 80px;
+    }
+
+    .sidebar-header h4,
+    .menu-label,
+    .sidebar a span:not(.logo-icon) {
+        display: none;
+    }
+
+    .main-wrapper {
+        margin-left: 80px;
+        /* width: calc(100% - 80px); removed in favor of flex:1 */
+    }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .sidebar a i {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .top-navbar,
+    .page-content {
+        padding: 20px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+        /* Reset width for mobile drawer */
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-header h4,
+    .menu-label,
+    .sidebar a span:not(.logo-icon) {
+        display: block;
+        /* Show menu text in active mobile sidebar */
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .top-navbar,
+    .page-content {
+        padding: 15px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .top-navbar,
+    .page-content {
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .table td,
+    .table th {
+        padding: 10px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="appointment.css">
+    <script src="navbar.js" defer></script>
+</head>
+<body>
+     <div id="navbar-placeholder"></div>
+    <section class="appt-hero">
+    <div class="appt-container">
+        <div class="hero-flex">
+            
+            <div class="hero-text-content">
+                <span class="hero-label">Book Your Visit</span>
+                <h1 class="hero-main-title">Schedule Your Appointment <span class="text-blue">with Confidence</span></h1>
+                <div class="hero-underline"></div>
+                <p class="hero-description">
+                    Take the next step toward better women’s health. Book your consultation with Dr. Shahila Ameer for compassionate, expert care in pregnancy, gynecology, and reproductive health.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#booking-form" class="btn-primary">Book Appointment Now</a>
+                    <a href="tel:+123456789" class="btn-outline">Call for Immediate Assistance</a>
+                </div>
+
+                <div class="trust-indicators">
+                    <div class="trust-item">
+                        <span class="check-icon">✔</span>
+                        <span>Experienced OB-GYN Specialist</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="check-icon">✔</span>
+                        <span>Personalized Women’s Healthcare</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="check-icon">✔</span>
+                        <span>Comfortable & Confidential Environment</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-side">
+                <div class="image-box">
+                    <img src="images/home/main.webp" alt="Dr. Shahila Ameer - Obstetrics & Gynecology" class="hero-img">
+                    <div class="image-accent-shadow"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- booking form -->
+ <section class="booking-section" id="booking-form">
+    <div class="booking-container">
+        <div class="booking-header">
+            <span class="small-label">Schedule Appointment</span>
+            <h2>Book Your Consultation</h2>
+            <div class="header-divider"></div>
+            <p>Complete the form below to request an appointment. Our clinic team will confirm your preferred date and time shortly.</p>
+        </div>
+
+        <form id="appointmentForm" class="styled-form" novalidate>
+            <div class="form-section">
+                <h3 class="section-title">👩‍⚕️ Patient Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pName">Full Name *</label>
+                        <input type="text" id="pName" name="pName" placeholder="Dr. Shahila Ameer" required>
+                        <span class="error-text">Please enter your full name</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="pEmail">Email Address *</label>
+                        <input type="email" id="pEmail" name="pEmail" placeholder="example@mail.com" required>
+                        <span class="error-text">Please enter a valid email</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="pPhone">Phone Number *</label>
+                        <input type="tel" id="pPhone" name="pPhone" placeholder="+1 (555) 000-0000" required>
+                        <span class="error-text">Valid phone number required</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="pDob">Date of Birth</label>
+                        <input type="date" id="pDob" name="pDob">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">🏥 Appointment Details</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="service">Service Type *</label>
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="pregnancy">Pregnancy Consultation</option>
+                            <option value="pcos">PCOS Treatment</option>
+                            <option value="gynae">General Gynecology</option>
+                            <option value="high-risk">High-Risk Pregnancy</option>
+                            <option value="fertility">Fertility Consultation</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-text">Please select a service</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="appDate">Preferred Date *</label>
+                        <input type="date" id="appDate" name="appDate" required>
+                        <span class="error-text">Please select a future date</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="appTime">Preferred Time *</label>
+                        <select id="appTime" name="appTime" required>
+                            <option value="" disabled selected>Select Time Slot</option>
+                            <option value="morning">Morning (09:00 AM - 12:00 PM)</option>
+                            <option value="afternoon">Afternoon (01:00 PM - 04:00 PM)</option>
+                            <option value="evening">Evening (04:00 PM - 06:00 PM)</option>
+                        </select>
+                        <span class="error-text">Please select a time slot</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Is this your first visit? *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="firstVisit" value="yes" required> <span>Yes</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="firstVisit" value="no"> <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-group full-width">
+                    <label for="notes">Message / Symptoms</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Briefly describe your concerns..."></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">I agree to the <a href="#">privacy policy</a> and consent to being contacted regarding this appointment.</label>
+                    <span class="error-text">Agreement is required</span>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Confirm Appointment Request</span>
+                    <div class="spinner" id="btnSpinner"></div>
+                </button>
+            </div>
+            <div id="successMsg" class="success-banner">✅ Request Sent! We will contact you shortly.</div>
+        </form>
+    </div>
+</section>
+
+
+
+<div id="cta-container"></div>
+
+
+<div id="footer-placeholder"></div>
+
+
+<script>
+    fetch('cta.html')
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById('cta-container').innerHTML = data;
+  })
+  .catch(error => console.error('Error loading CTA:', error));
+
+    fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+    });
+
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        const btn = document.getElementById('submitBtn');
+        const spinner = document.getElementById('btnSpinner');
+        const successMsg = document.getElementById('successMsg');
+        
+        // Basic validation
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated');
+            return;
+        }
+
+        btn.disabled = true;
+        spinner.style.display = 'block';
+        
+        const formData = new FormData(form);
+        formData.append('action', 'appointment');
+
+        fetch('ajax_engagement.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => {
+            btn.disabled = false;
+            spinner.style.display = 'none';
+            if (data.success) {
+                successMsg.style.display = 'block';
+                form.reset();
+                setTimeout(() => successMsg.style.display = 'none', 5000);
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(err => {
+            btn.disabled = false;
+            spinner.style.display = 'none';
+            alert('An error occurred. Please try again.');
+        });
+    });
+
+</script>
+
+</body>
+</html>
